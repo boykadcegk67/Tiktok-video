@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HACK DON</title>
+<style>
+body {
+  background: #000;
+  color: #00ff00;
+  font-family: monospace;
+  padding: 15px;
+  text-shadow: 0 0 8px lime;
+}
+h1 {
+  text-align: center;
+  font-size: 45px;
+  color: lime;
+  text-shadow: 0 0 20px lime;
+}
+#terminal {
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.red {
+  color: red;
+  text-shadow: 0 0 10px red;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+
+<h1>HACK DON</h1>
+<div id="terminal"></div>
+<div id="alerts"></div>
+
+<script>
+const messages = [
+"> Initializing system...",
+"> Connecting to mainframe...",
+"> Loading virtual terminal...",
+"> Scanning digital environment...",
+"> Access granted!",
+"> SYSTEM STATUS: ONLINE",
+"> HACK DON ACTIVATED"
+];
+
+const warnings = [
+"[ WARNING ] UNKNOWN SIGNAL DETECTED",
+"[ ERROR ] SYSTEM ALERT",
+"[ CRITICAL ] SECURITY LEVEL: HIGH",
+"[ WARNING ] UNUSUAL ACTIVITY",
+"[ SYSTEM ] DEMO MODE ACTIVE"
+];
+
+let i = 0;
+let terminal = document.getElementById("terminal");
+
+function typeLine() {
+  if (i >= messages.length) i = 0;
+
+  let line = document.createElement("div");
+  terminal.appendChild(line);
+
+  let text = messages[i];
+  let j = 0;
+
+  let typing = setInterval(() => {
+    line.textContent += text[j++];
+    if (j >= text.length) {
+      clearInterval(typing);
+      i++;
+      setTimeout(typeLine, 300);
+    }
+  }, 30);
+}
+
+function redAlerts() {
+  let alert = document.createElement("div");
+  alert.className = "red";
+  alert.textContent =
+    warnings[Math.floor(Math.random() * warnings.length)];
+
+  document.getElementById("alerts").prepend(alert);
+
+  if (document.getElementById("alerts").children.length > 8) {
+    document.getElementById("alerts").lastChild.remove();
+  }
+}
+
+typeLine();
+setInterval(redAlerts, 1200);
+</script>
+
+</body>
+</html>
